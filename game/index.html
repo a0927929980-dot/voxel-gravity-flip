@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upfall — a gravity-slanted shard hunt</title>
+<meta name="description" content="Upfall: mine, build and flip gravity to recover six shardlights from a broken sky-realm.">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Upfall, a voxel sandbox: mine blocks, build bridges, and flip gravity to walk the underside of a floating island."></canvas>
+
+<div id="ui">
+  <div id="crosshair" class="hidden" aria-hidden="true"><i></i><i></i></div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="brand">UPFALL<span>.</span></div>
+      <div class="goal-label">SHARDLIGHT RECOVERED</div>
+      <div class="goal-row">
+        <b id="shard-count">0 / 6</b>
+        <div id="pips" aria-hidden="true"></div>
+      </div>
+      <div class="score-line">SCORE <b id="score">0</b></div>
+    </div>
+    <div class="hud-right">
+      <div id="timer">00:00</div>
+      <div id="gravity-pill"><span class="arrow">↓</span><span id="gravity-text">GRAVITY HELD</span></div>
+      <div class="flip-hint"><kbd>G</kbd> FLIP</div>
+    </div>
+    <div id="hotbar" aria-label="block hotbar"></div>
+    <div class="hint">LMB mine &nbsp;·&nbsp; RMB place &nbsp;·&nbsp; G flip gravity &nbsp;·&nbsp; SHIFT sprint</div>
+  </div>
+
+  <div id="toasts" class="hidden"><div id="toast"></div></div>
+
+  <section id="title-screen" class="screen">
+    <div class="panel title-panel">
+      <p class="kicker">SHARD EXPEDITION · NO. 01</p>
+      <h1>UPFALL<span class="dot">.</span></h1>
+      <p class="tagline">A gravity-slanted shard hunt in a broken sky-realm.</p>
+      <p class="blurb">Six shardlights are lost between a floating moor and its mirrored ceiling. Mine the dark, bridge the gaps, and turn gravity over to walk the underside of the world. Miss your footing and the hollow keeps you.</p>
+      <div class="controls">
+        <div><kbd>WASD</kbd><span>move</span></div>
+        <div><kbd>Mouse</kbd><span>look</span></div>
+        <div><kbd>LMB</kbd><span>mine</span></div>
+        <div><kbd>RMB</kbd><span>place</span></div>
+        <div><kbd>G</kbd><span>flip gravity</span></div>
+        <div><kbd>1–7</kbd><span>choose block</span></div>
+        <div><kbd>Space</kbd><span>jump</span></div>
+        <div><kbd>Shift</kbd><span>sprint</span></div>
+      </div>
+      <button id="play-btn" class="big-btn">ENTER THE HOLLOW</button>
+      <p class="footnote">Desktop Chrome · mouse + keyboard · sound on</p>
+    </div>
+  </section>
+
+  <section id="pause-screen" class="screen hidden">
+    <div class="panel small-panel">
+      <p class="kicker">HOLDING PATTERN</p>
+      <h2>PAUSED</h2>
+      <p class="blurb">The shards wait. So does the drop.</p>
+      <button id="resume-btn" class="big-btn">BACK TO THE EDGE</button>
+      <p class="footnote">or click the world · Esc releases the mouse</p>
+    </div>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div class="panel end-panel">
+      <p class="kicker" id="end-kicker">RUN OVER</p>
+      <h2 id="end-title">SWALLOWED BY THE VOID</h2>
+      <p class="blurb" id="end-copy">The hollow is quiet, and very far below.</p>
+      <div class="stats">
+        <div><span>SCORE</span><b id="end-score">0</b></div>
+        <div><span>SHARDS</span><b id="end-shards">0 / 6</b></div>
+        <div><span>TIME</span><b id="end-time">00:00</b></div>
+        <div><span>BLOCKS</span><b id="end-blocks">0</b></div>
+      </div>
+      <button id="restart-btn" class="big-btn">DESCEND AGAIN</button>
+      <p class="footnote">or press R · a fresh world each run</p>
+    </div>
+  </section>
+
+  <div id="flash" aria-hidden="true"></div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
